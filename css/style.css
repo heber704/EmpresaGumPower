@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/*
+  
+#a677eb roxo
+#0254e1 azur
+*/
+
+body {
+  background: #0d67a9;
+  color: #e6edf3;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  
+}
+
+/* Hero branco tela cheia */
+.hero {
+  height: 100vh;
+  background: rgb(5, 36, 110);
+  color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 30px 20px 60px 80px rgba(5, 36, 110, 1);
+}
+
+.hero h1.typing {
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 900;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+  color: #e6edf3;
+  white-space: nowrap;
+  overflow: hidden;
+
+  animation: 
+    typing 3.5s steps(35, end),
+    blink 0.8s step-end 5,
+    hideCursor 0.3s forwards;
+
+  animation-delay: 
+    0s,
+    3.5s,
+    7s;
+}
+
+/* digitação */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* cursor piscando */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* cursor some */
+@keyframes hideCursor {
+  to {
+    border-color: transparent;
+  }
+}
+
+.hero p.typing {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  opacity: 0.85;
+  color: #e6edf3;
+  border-right: 3px solid rgba(0,0,0,0.8);
+  white-space: nowrap;
+  overflow: hidden;
+
+  animation: 
+    typing 3.5s steps(35, end),
+    blink 0.8s step-end 5,
+    hideCursor 0.3s forwards;
+
+  animation-delay: 
+    0s,
+    3.5s,
+    7s;
+}
+
+/* Timeline principal */
+.timeline-section {
+  position: relative;
+  min-height: 320vh;           /* altura total da seção – ajuste se precisar */
+  padding: 120px 20px 240px;
+}
+
+/* Linha reta no canto esquerdo */
+.timeline-line {
+  position: absolute;
+  top: 0;
+  left: 60px;                  /* canto esquerdo */
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(to bottom, rgb(5, 36, 109)0%, white 0%, rgb(5, 36, 109) 0%, rgb(5, 36, 109) 100%);
+  background-size: 100% 0%;
+  background-repeat: no-repeat;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Pintura gradual (controlada via JS com --paint-progress) */
+.timeline-line.painted {
+  background-size: 100% var(--paint-progress, 0%);
+}
+
+/* Cards um embaixo do outro, alinhados à direita da linha */
+.timeline-item {
+  position: relative;
+  min-height: 82vh;            /* distância que você escolheu */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 140px;         /* espaço para linha + ponto */
+  z-index: 10;
+}
+
+/* Ponto (bolinha) rente ao card – colado na linha, centro vertical */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 50px;                  /* alinhado com a linha */
+  top: 50%;                    /* centro do card */
+  width: 25px;
+  height: 25px;
+  background: rgb(5, 36, 110);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: background 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+/* Quando o card fica visível, o ponto acende (sem reverso) */
+.timeline-item.visible::before {
+  background: white;
+  box-shadow: 0 0 12px rgba(255,255,255,0.6);
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+/* Cards */
+.card {
+  width: 80%;
+  max-width: 90%;
+  background: #f1ede0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  color: #111111;
+  border: 8px solid #05246d;
+  border-radius: 90px;
+  justify-items: center;
+  padding: 32px 28px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateX(40px) scale(1);
+  transition: 
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card p{
+  font-size: 1.6rem;
+  text-align: justify;
+  padding: 15px;
+}
+.card.visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.card h3 {
+  color: #0d67a9;
+  font-size: 2.7rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  padding: 10px 0 ;
+  paint-order: stroke fill;
+}
+
+/* Mobile */
+@media (max-width: 880px) {
+  .timeline-line {
+    left: 30px;
+    width: 4px;
+  }
+
+  .timeline-item {
+    padding-left: 80px;
+    min-height: 50vh;          /* um pouco mais no mobile para respirar */
+  }
+
+  .timeline-item::before {
+    left: 30px;
+  }
+
+  .card {
+    width: 90%;
+  }
+}
